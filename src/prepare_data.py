@@ -243,8 +243,44 @@ def build_plantdoc_splits(rows, rng):
     return rows
 
 
+# ---------------------------------------------------------------- rebuild from the frozen splits
+def materialize(ref):
+    """Download and save exactly the images listed in the committed splits file."""
+    pv_repo = C.RAW_DIR / "PlantVillage-Dataset"
+    clone(C.PLANTVILLAGE_URL, pv_repo, partial=True)
+    pv = ref[ref.domain.isin(["pv", "pv_seg"])]
+    todo = pv[[not (C.PROC_DIR / p).exists() for p in pv.path]]
+    if len(todo):
+        git(pv_repo, "sparse-checkout", "set", "--no-cone", "--stdin",
+            stdin="\n".join(sparse_escape(s) for s in pv.source) + "\n")
+        print(f"checking out {len(pv)} PlantVillage files ...")
+        git(pv_repo, "checkout", "-q", "HEAD")
+        with ThreadPoolExecutor(4) as ex:
+            list(ex.map(lambda r: save(to_square(Image.open(pv_repo / r.source)), C.PROC_DIR / r.path),
+                        todo.itertuples()))
+
+    pd_repo = C.RAW_DIR / "PlantDoc-Dataset"
+    pdr = ref[(ref.domain == "pd") & ~ref.split.str.startswith("dropped")]
+    todo = pdr[[not (C.PROC_DIR / p).exists() for p in pdr.path]]
+    if len(todo):
+        clone(C.PLANTDOC_URL, pd_repo, partial=False)
+        dst = dict(zip(todo.source, todo.path))
+        print(f"saving {len(dst)} PlantDoc files ...")
+        for src, data in read_blobs(pd_repo, list(dst)):
+            save(to_square(Image.open(io.BytesIO(data))), C.PROC_DIR / dst[src])
+
+
 # ---------------------------------------------------------------- main
 def main():
+    if C.REF_SPLITS.exists():                 # normal case: reproduce the committed splits
+        ref = pd.read_csv(C.REF_SPLITS)
+        materialize(ref)
+        C.SPLITS_CSV.parent.mkdir(parents=True, exist_ok=True)
+        ref.to_csv(C.SPLITS_CSV, index=False)
+        print(ref.groupby(["domain", "split"]).size().to_string())
+        print("saved", C.SPLITS_CSV)
+        return
+    # first run only (done once by the team): sample the images and freeze the splits
     rng = random.Random(C.SEED)
     pv_rows = prepare_plantvillage(rng)
     pd_rows = build_plantdoc_splits(prepare_plantdoc(rng), rng)
@@ -252,6 +288,8 @@ def main():
     df = df.drop(columns=["dhash"], errors="ignore")
     C.SPLITS_CSV.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(C.SPLITS_CSV, index=False)
+    C.REF_SPLITS.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(C.REF_SPLITS, index=False)      # commit this file
     print(df.groupby(["domain", "split"]).size().to_string())
     print("saved", C.SPLITS_CSV)
 

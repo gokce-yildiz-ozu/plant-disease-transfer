@@ -12,15 +12,13 @@ This notebook downloads both datasets, maps the classes they share, builds the t
 | PlantVillage [Hughes & Salathé 2015] | **lab**: one leaf, plain background, uniform light | up to 550 per class, split 70/10/20 |
 | PlantDoc [Singh et al. 2020] | **field**: real photos, cluttered backgrounds | all images of the 27 shared classes |
 
-Runs on CPU in about 3 minutes (most of it is downloading, ~1.2 GB)."""),
-md("## 1. Setup\nWorks both locally (run from the repo) and on Google Colab. On Colab the data is kept in Google Drive, so it is downloaded only once."),
+Runs on CPU in about 3 minutes (most of it is downloading, ~1.2 GB). The exact images of every split are fixed in `splits/splits.csv.gz`, so every team member and every Colab session uses the same data."""),
+md("## 1. Setup\nWorks both locally (run from the repo) and on Google Colab. On Colab the data goes to the fast local disk (`/content/data`, ~3 min per session)."),
 code("""import os, sys, subprocess
 IN_COLAB = "google.colab" in sys.modules
 
 if IN_COLAB:
-    from google.colab import drive
-    drive.mount("/content/drive")
-    os.environ["CS466_DATA_DIR"] = "/content/drive/MyDrive/cs466_data"   # data survives between sessions
+    os.environ["CS466_DATA_DIR"] = "/content/data"   # local disk: much faster than Google Drive
     if not os.path.exists("/content/Plant-Disease-CS466"):
         from getpass import getpass
         token = getpass("GitHub token (read access to the private repo): ")  # not stored anywhere

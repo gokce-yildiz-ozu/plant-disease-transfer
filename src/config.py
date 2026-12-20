@@ -13,6 +13,12 @@ DATA_DIR = Path(os.environ.get("CS466_DATA_DIR", ROOT / "data"))
 RAW_DIR = DATA_DIR / "raw"              # sparse git clones of the two datasets
 PROC_DIR = DATA_DIR / "processed"       # resized 256x256 JPEGs used for training
 SPLITS_CSV = DATA_DIR / "splits.csv"    # one row per image: path, label, domain, split
+# Frozen copy of the splits, committed to git: every team member and Colab session trains and
+# tests on exactly the same images, whatever their Python/Pillow versions.
+REF_SPLITS = ROOT / "splits" / "splits.csv.gz"
+# Model weights: on Colab point this to Google Drive (CS466_MODELS_DIR) so later experiments
+# (E5 fine-tunes the best E3/E4 model) can reuse them in a new session.
+MODELS_DIR = Path(os.environ.get("CS466_MODELS_DIR", ROOT / "models"))
 FIG_DIR = ROOT / "figures"
 RESULTS_DIR = ROOT / "results"
 
@@ -73,3 +79,7 @@ NUM_CLASSES = len(CLASSES)
 # Categorical slots 1-2 of the dataviz default palette (validated for colour-blind readers).
 COLOR_LAB = "#257de0"
 COLOR_FIELD = "#f47230"
+# One colour per model in training-curve figures (validated colour-blind-safe set; lines are also
+# labelled directly). Lab/field colours above are kept for the lab-vs-field comparison.
+MODEL_COLORS = {"small_cnn": "#00b894", "efficientnet_b0": "#6a4ce2", "resnet50": "#f2a600"}
+MODEL_LABELS = {"small_cnn": "Small CNN (scratch)", "efficientnet_b0": "EfficientNet-B0", "resnet50": "ResNet50"}

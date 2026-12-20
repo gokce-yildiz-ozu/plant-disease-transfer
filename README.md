@@ -20,9 +20,13 @@ Every model is evaluated on the PlantVillage test split (lab) and the official P
 
 ```
 src/config.py          paths, seed, class mapping, plot colours (single source of truth)
-src/prepare_data.py    downloads both datasets and builds data/splits.csv
+src/prepare_data.py    downloads both datasets and saves exactly the images in splits/
+src/data.py            tf.data pipelines (random 224 crop + flip for training, centre crop for testing)
+src/models.py          small CNN (E1), EfficientNet-B0 / ResNet50 transfer models (E2-E5)
+src/train.py           training, evaluation (accuracy, macro-F1, gap), result logging
+splits/splits.csv.gz   frozen train/val/test lists (same data for everyone)
 notebooks/01_data_preparation.ipynb   data, class mapping, Data-section figures
-notebooks/02_...                       experiments (added step by step)
+notebooks/02_baselines_E1_E2.ipynb    E1 + E2, run on a Colab GPU (~20-30 min)
 figures/               figures used in the report
 results/               CSV tables of results
 tools/                 scripts that generate the notebooks
@@ -37,7 +41,7 @@ Requirements: Python 3.10–3.12 and git.
 python -m venv .venv
 .venv\Scripts\activate            # Windows  (macOS/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
-python -m src.prepare_data         # ~1.2 GB download, a few minutes
+python -m src.prepare_data         # ~1.2 GB download, a few minutes; same images for everyone
 ```
 
 Then open the notebooks in VS Code or Jupyter, in numerical order.
@@ -46,7 +50,7 @@ Then open the notebooks in VS Code or Jupyter, in numerical order.
 
 1. colab.research.google.com → *File → Open notebook → GitHub* → this repo → pick the notebook.
 2. *Runtime → Change runtime type → T4 GPU*.
-3. Run the first cell. It mounts Google Drive (data is stored in `MyDrive/cs466_data`, downloaded only once) and asks for a GitHub token to clone this private repo.
+3. *Runtime → Run all*. The first cell asks for a GitHub token to clone this private repo and access to Google Drive. Data is downloaded to Colab's local disk (~3 min each session); trained weights go to `MyDrive/cs466_models` so later experiments can reuse them.
    Token: GitHub → Settings → Developer settings → Fine-grained tokens → *Only select repositories*: this repo, *Contents: Read-only*. Do not paste the token into any file.
 
 ## Team workflow
