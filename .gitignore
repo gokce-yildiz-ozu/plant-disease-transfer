@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Project-specific ----
+# Datasets are downloaded by src/prepare_data.py, never committed
+data/
+# Model weights are large; keep them on Colab/Drive, not in git
+models/
+*.keras
+*.h5
+checkpoints/

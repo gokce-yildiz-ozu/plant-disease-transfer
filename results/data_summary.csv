@@ -1,0 +1,10 @@
+domain,split,images
+pd,dropped_dup,33
+pd,dropped_leak,15
+pd,pool,1948
+pd,test,236
+pd,val,344
+pv,test,2755
+pv,train,9639
+pv,val,1377
+pv_seg,train,9639
