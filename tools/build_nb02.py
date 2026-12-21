@@ -22,10 +22,8 @@ IN_COLAB = "google.colab" in sys.modules
 QUICK = os.environ.get("CS466_QUICK") == "1"     # smoke test: tiny data, 1 epoch per stage
 
 if IN_COLAB:
-    from google.colab import drive
-    drive.mount("/content/drive")
-    os.environ["CS466_DATA_DIR"] = "/content/data"                         # fast local disk
-    os.environ["CS466_MODELS_DIR"] = "/content/drive/MyDrive/cs466_models" # weights survive the session
+    os.environ["CS466_DATA_DIR"] = "/content/data"       # fast local disk
+    os.environ["CS466_MODELS_DIR"] = "/content/models"   # no Google Drive needed
     if not os.path.exists("/content/Plant-Disease-CS466"):
         from getpass import getpass
         token = getpass("GitHub token (read access to the private repo): ")  # not stored anywhere
@@ -96,25 +94,28 @@ res[cols]"""),
 md("### Training curves (epoch comparison)\nValidation accuracy on the lab split per epoch. For E2 the dashed line marks where fine-tuning starts (backbone partly unfrozen, lr ÷ 10)."),
 code("""import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import MaxNLocator
 C.FIG_DIR.mkdir(exist_ok=True)
 fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True)
+ft_start = None
 for exp, h in histories.items():
     name = res.loc[exp, "model"]
-    color, label = C.MODEL_COLORS[name], C.MODEL_LABELS[name]
     for ax, key in zip(axes, ["val_accuracy", "val_loss"]):
-        ax.plot(h.epoch, h[key], color=color, lw=2, label=label)
-        ax.text(h.epoch.iloc[-1] + 0.3, h[key].iloc[-1], label, color="#333333", fontsize=8, va="center")
-    ft = h[h.stage == "finetune"]
-    if len(ft):
-        for ax in axes:
-            ax.axvline(ft.epoch.iloc[0] - 0.5, color=color, ls="--", lw=1)
-axes[0].set_ylabel("validation accuracy (lab)"); axes[1].set_ylabel("validation loss (lab)")
+        ax.plot(h.epoch, h[key], color=C.MODEL_COLORS[name], lw=2, label=C.MODEL_LABELS[name])
+    if (h.stage == "finetune").any():
+        ft_start = h[h.stage == "finetune"].epoch.iloc[0] - 0.5   # same for both E2 models
 for ax in axes:
+    if ft_start:
+        ax.axvline(ft_start, color="#666666", ls="--", lw=1)
     ax.set_xlabel("epoch")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     for s in ["top", "right"]:
         ax.spines[s].set_visible(False)
     ax.grid(color="#e5e5e5"); ax.set_axisbelow(True)
-axes[0].legend(frameon=False, loc="lower right")
+if ft_start:
+    axes[0].text(ft_start + 0.2, 0.05, "E2: fine-tuning starts (lr ÷ 10)", fontsize=8, color="#444444")
+axes[0].set_ylabel("validation accuracy (lab)"); axes[1].set_ylabel("validation loss (lab)")
+axes[0].legend(frameon=False, loc="center right")
 plt.tight_layout()
 plt.savefig(C.FIG_DIR / "fig_e1e2_curves.png", dpi=200, bbox_inches="tight")
 plt.show()"""),
@@ -129,9 +130,9 @@ ax.set_xticks(x, [C.MODEL_LABELS[m] for m in res.model])
 ax.set_ylabel("accuracy (%)"); ax.set_ylim(0, 105)
 for s in ["top", "right"]:
     ax.spines[s].set_visible(False)
-ax.legend(frameon=False, loc="upper right", fontsize=8)
+ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=8)
 plt.tight_layout()
-plt.savefig(C.FIG_DIR / "fig_e1e2_lab_vs_field.png", dpi=200)
+plt.savefig(C.FIG_DIR / "fig_e1e2_lab_vs_field.png", dpi=200, bbox_inches="tight")
 plt.show()"""),
 md("### Which field classes fail? (best E2 model)\nPer-class accuracy on PlantDoc (field-all, 2.5k images, more stable than the 236-image test split)."),
 code("""best = res[res.index.str.startswith("E2")].field_all_acc.idxmax()

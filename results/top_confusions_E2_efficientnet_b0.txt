@@ -1,0 +1,12 @@
+label                  pred                
+corn_northern_blight   corn_gray_leaf_spot     79
+tomato_septoria        tomato_early_blight     65
+potato_late_blight     tomato_late_blight      43
+squash_powdery_mildew  tomato_early_blight     42
+corn_common_rust       corn_gray_leaf_spot     41
+                       corn_northern_blight    40
+tomato_leaf_mold       tomato_late_blight      38
+tomato_bacterial_spot  tomato_early_blight     35
+potato_early_blight    potato_late_blight      32
+                       tomato_early_blight     30
+dtype: int64
