@@ -2,3 +2,5 @@ exp,model,params_total,params_trainable_last,epochs,sec_per_epoch,best_val_acc,l
 E1_small_cnn,small_cnn,396795,395835,16,16.6,0.9267,0.9172,0.9174,0.089,0.0764,0.0692,0.0537,0.8283,"Colab T4, 21 Dec 2026"
 E2_efficientnet_b0,efficientnet_b0,4084158,3164471,18,21.0,0.9855,0.9848,0.9855,0.3305,0.2948,0.2603,0.2363,0.6542,"Colab T4, 21 Dec 2026"
 E2_resnet50,resnet50,23643035,15008795,15,19.3,0.9826,0.9811,0.982,0.2881,0.2314,0.2409,0.2023,0.693,"Colab T4, 21 Dec 2026"
+E3_strong_aug,efficientnet_b0,4084158,3164471,20,114.0,0.9855,0.9844,0.9854,0.3347,0.3033,0.254,0.2281,0.6496,"zoom, rot90, v-flip, colour jitter, blur"
+E4_random_bg,efficientnet_b0,4084158,3164471,17,275.4,0.955,0.9488,0.9501,0.3432,0.325,0.3089,0.2719,0.6056,segmented leaves on DTD textures

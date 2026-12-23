@@ -1,0 +1,3 @@
+exp,n,field_val_acc,field_val_f1
+E3_strong_aug,344.0,0.2355,0.196
+E4_random_bg,344.0,0.2791,0.2317

@@ -1,0 +1,4 @@
+exp,epochs run,best epoch,best val loss,val acc at best,train acc at best,stopped early
+E2 (reference),18,14,0.052,98.3,99.6,True
+E3 strong aug.,20,20,0.047,98.5,96.8,False
+E4 random background,17,13,0.137,95.5,97.2,True
