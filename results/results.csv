@@ -12,3 +12,4 @@ E5_fewshot_010_s43,efficientnet_b0,4084158,3164471,15,6.0,0.4826,0.9238,0.924,0.
 E5_fewshot_025_s43,efficientnet_b0,4084158,3164471,13,7.0,0.5494,0.9176,0.9178,0.5381,0.518,,,0.3795,"repeat: seed 43, fresh subset of 499 pool images"
 E5_fewshot_050_s43,efficientnet_b0,4084158,3164471,12,14.6,0.625,0.8813,0.8789,0.5805,0.5704,,,0.3008,"repeat: seed 43, fresh subset of 982 pool images"
 E5_fewshot_100_s43,efficientnet_b0,4084158,3164471,11,15.4,0.6919,0.8857,0.8849,0.6271,0.6205,,,0.2585,"repeat: seed 43, fresh subset of 1948 pool images"
+E5_fewshot_010_s44,efficientnet_b0,4084158,3164471,15,6.2,0.4767,0.8987,0.8982,0.5,0.4987,,,0.3987,"repeat: seed 44, fresh subset of 205 pool images"
