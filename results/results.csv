@@ -4,3 +4,4 @@ E2_efficientnet_b0,efficientnet_b0,4084158,3164471,18,21.0,0.9855,0.9848,0.9855,
 E2_resnet50,resnet50,23643035,15008795,15,19.3,0.9826,0.9811,0.982,0.2881,0.2314,0.2409,0.2023,0.693,"Colab T4, 21 Dec 2026"
 E3_strong_aug,efficientnet_b0,4084158,3164471,20,114.0,0.9855,0.9844,0.9854,0.3347,0.3033,0.254,0.2281,0.6496,"zoom, rot90, v-flip, colour jitter, blur"
 E4_random_bg,efficientnet_b0,4084158,3164471,17,275.4,0.955,0.9488,0.9501,0.3432,0.325,0.3089,0.2719,0.6056,segmented leaves on DTD textures
+E5_fewshot_010,efficientnet_b0,4084158,3164471,15,9.3,0.4651,0.9252,0.9254,0.4534,0.4493,,,0.4718,"start E4, 205 PlantDoc pool images, early stop on pd val"
