@@ -9,3 +9,4 @@ E5_fewshot_025,efficientnet_b0,4084158,3164471,15,7.3,0.5872,0.9053,0.9045,0.542
 E5_fewshot_050,efficientnet_b0,4084158,3164471,13,8.7,0.6453,0.8878,0.8876,0.5508,0.5401,,,0.337,"start E4, 982 PlantDoc pool images, early stop on pd val"
 E5_fewshot_100,efficientnet_b0,4084158,3164471,10,11.8,0.6831,0.8632,0.8618,0.6186,0.6112,,,0.2445,"start E4, 1948 PlantDoc pool images, early stop on pd val"
 E5_fewshot_010_s43,efficientnet_b0,4084158,3164471,15,6.0,0.4826,0.9238,0.924,0.4703,0.4601,,,0.4534,"repeat: seed 43, fresh subset of 205 pool images"
+E5_fewshot_025_s43,efficientnet_b0,4084158,3164471,13,7.0,0.5494,0.9176,0.9178,0.5381,0.518,,,0.3795,"repeat: seed 43, fresh subset of 499 pool images"
