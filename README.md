@@ -52,8 +52,8 @@ Full analysis, epoch comparison and McNemar tests: [final report](docs/report.pd
 
 | Member | Contribution |
 |---|---|
-| Tolga Gümüşten | [TODO: Tolga'ya sor/kontrol et — data pipeline, src/, E1/E2 (notebook 01–02), Conclusion + Abstract] |
-| Erkin Arıkan | [TODO: Erkin'e sor/kontrol et — E3/E4 (notebook 03)] |
+| Tolga Gümüşten | Data pipeline and `src/` modules, E1/E2 baselines (notebooks 01–02), report Sections 1–3 and 5.1–5.3, Abstract and Conclusion |
+| Erkin Arıkan | E3 strong augmentation and E4 background randomization (notebook 03), report Sections 4.3, 4.4, 5.4, 5.5 |
 | Serap Gökçe Yıldız | E5 few-shot fine-tuning with repeated runs and McNemar tests, Grad-CAM analysis (notebook 04), report sections 4.5, 5.6, 5.7 |
 
 ## Repository layout
@@ -113,6 +113,3 @@ All of these are cited in the report, as required by the project guidelines.
 
 Parts of the code and documentation were written with the help of Claude (Anthropic). All results come from our own runs; the team reviewed and is responsible for all content.
 
-## License
-
-[TODO: ekiple karar verin — ör. MIT]V
